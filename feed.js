@@ -1,0 +1,25 @@
+// Photos from instagram.com/cleanmccarren, newest first — people shots only (flyers left out).
+// All downloaded posts are still in images/ (01–39); add a number back here to include it.
+window.FEED_IMAGES = [
+  "images/01.jpg",
+  "images/02.jpg",
+  "images/03.jpg",
+  "images/05.jpg",
+  "images/06.jpg",
+  "images/07.jpg",
+  "images/08.jpg",
+  "images/09.jpg",
+  "images/11.jpg",
+  "images/14.jpg",
+  "images/18.jpg",
+  "images/20.jpg",
+  "images/22.jpg",
+  "images/24.jpg",
+  "images/26.jpg",
+  "images/28.jpg",
+  "images/30.jpg",
+  "images/32.jpg",
+  "images/34.jpg",
+  "images/36.jpg",
+  "images/39.jpg",
+];

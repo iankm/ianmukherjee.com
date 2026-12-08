@@ -1,0 +1,107 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: "Space Mono", ui-monospace, Menlo, monospace;
+  color: #111;
+  background: #fff;
+}
+
+/* ---------- left: feed ---------- */
+.feed {
+  position: sticky;
+  top: 0;
+  width: 50vw;
+  height: 100vh;
+  flex: 0 0 50vw;
+  overflow: hidden;
+  background: #8a8f99;
+}
+
+#feed-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.socials {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 32px;
+}
+
+.socials a {
+  color: #fff;
+  display: block;
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .35));
+  transition: transform .2s ease;
+}
+.socials a:hover { transform: scale(1.08); }
+.socials svg { width: 100%; height: 100%; }
+
+/* ---------- right: content ---------- */
+.content {
+  flex: 1 1 50vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 56px 42px 96px;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+
+.content > * + * { margin-top: 1.6em; }
+
+.location { font-size: 22px; }
+
+h1 {
+  font-size: 96px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1;
+  margin-top: .8em !important;
+}
+
+h2 { font-size: 22px; font-weight: 700; }
+
+.projects { list-style: none; }
+.projects li + li { margin-top: 2.2em; }
+.projects .name { font-weight: 700; color: inherit; text-underline-offset: 4px; }
+.projects a.name:hover { background: #111; color: #fff; text-decoration: none; }
+.projects a.inline { color: inherit; text-underline-offset: 3px; }
+.projects a.inline:hover { background: #111; color: #fff; text-decoration: none; }
+.projects .meta { display: block; font-size: .72em; color: #777; margin-top: .2em; }
+.projects p { font-size: .82em; margin-top: .5em; max-width: 36em; }
+
+.projects .shot {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin-top: .9em;
+}
+.projects .shot.pixel { image-rendering: pixelated; }
+
+.projects .stickers { display: flex; gap: 12px; margin-top: .9em; align-items: flex-end; flex-wrap: wrap; }
+.projects .stickers img { height: 96px; width: auto; }
+
+/* ---------- mobile: stack ---------- */
+@media (max-width: 760px) {
+  body { flex-direction: column; height: auto; overflow: visible; }
+  .feed { position: relative; width: 100vw; flex-basis: 55vh; height: 55vh; }
+  .socials a { width: 52px; height: 52px; }
+  .content { height: auto; overflow: visible; padding: 36px 24px 72px; font-size: 18px; }
+  h1 { font-size: 64px; }
+}

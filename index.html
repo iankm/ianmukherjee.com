@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hello</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- LEFT: Instagram feed, rendered as a warping WebGL grid -->
+    <section class="feed">
+      <canvas id="feed-canvas"></canvas>
+      <nav class="socials">
+        <a
+          href="https://www.instagram.com/cleanmccarren/"
+          target="_blank"
+          rel="noopener"
+          aria-label="Instagram"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle
+              cx="17.5"
+              cy="6.5"
+              r="1"
+              fill="currentColor"
+              stroke="none"
+            />
+          </svg>
+        </a>
+      </nav>
+    </section>
+
+    <!-- RIGHT: about + projects -->
+    <main class="content">
+      <p class="location">📍 Brooklyn, NYC</p>
+      <h1>hello</h1>
+      <p>I'm Ian.</p>
+
+      <p>
+        I'm a builder, entrepreneur and community leader across multiple
+        industries. I go wherever my skills take me.
+      </p>
+
+      <h2>Projects:</h2>
+      <ul class="projects">
+        <li>
+          <a
+            class="name"
+            href="https://healthypractice.io"
+            target="_blank"
+            rel="noopener"
+            >Healthy Practice</a
+          >
+          <span class="meta">Founder · 2026–now</span>
+          <p>
+            AI workflow software for therapy practices. An intake and referral
+            assistant that triages by specialty, insurance and availability,
+            cutting response time from 15 minutes to 2 across 200+ referrals a
+            month.
+          </p>
+        </li>
+
+        <li>
+          <a
+            class="name"
+            href="https://mccarrenparknyc.com"
+            target="_blank"
+            rel="noopener"
+            >Stewards of McCarren Park</a
+          >
+          <span class="meta">Founder · 2026–now</span>
+          <p>
+            I created a 501(c)(3) non-profit dedicated to the cleanliness and
+            safety of McCarren Park in Brooklyn. Started in April 2026, we've
+            grown from 2 to 15 weekly volunteers and received the
+            <a
+              class="inline"
+              href="https://www.citizensnyc.org/clg/"
+              target="_blank"
+              rel="noopener"
+              >Community Leaders Grant</a
+            >
+            from Citizens NYC.
+          </p>
+        </li>
+
+        <li>
+          <a
+            class="name"
+            href="https://docs.cdp.coinbase.com/data/get-started/overview"
+            target="_blank"
+            rel="noopener"
+            >Coinbase Developer Platform</a
+          >
+          <span class="meta"
+            >Product Lead, Data &amp; Security APIs · 2025–26</span
+          >
+          <p>
+            Launched Coinbase's first enterprise data API and webhooks from
+            zero, scaling to 5B+ calls a day and indexing $8B of stablecoin
+            payments for Fortune 500 companies.
+          </p>
+        </li>
+
+        <li>
+          <!-- TODO: add itch.io URL as href -->
+          <a class="name" href="#" target="_blank" rel="noopener">Good Meat</a>
+          <span class="meta">Game · Godot</span>
+          <p>
+            I built a 2D incremental idle game: hunt, cook, upgrade, repeat. I
+            drew all the pixel art by hand in Aseprite. Our public playtest
+            reached 30,000+ views and 5,000 player completions in 7 days.
+          </p>
+          <img
+            class="shot"
+            src="images/projects/good-meat.jpg"
+            alt="Good Meat cover art"
+            loading="lazy"
+          />
+        </li>
+
+        <li>
+          <!-- TODO: add itch.io URL as href -->
+          <a class="name" href="#" target="_blank" rel="noopener"
+            >Dinosaur Dance Party</a
+          >
+          <span class="meta">Game · Godot</span>
+          <p>
+            A robot who loves to dance gets sent back in time. Find the
+            dinosaurs, win each one over at its own little game, and keep the
+            band playing. Pixel art made by my nephew.
+          </p>
+          <img
+            class="shot pixel"
+            src="images/projects/dinosaur-dance-party.png"
+            alt="Dinosaur Dance Party pixel art cover"
+            loading="lazy"
+          />
+        </li>
+
+        <li>
+          <a
+            class="name"
+            href="https://thirdweb.com"
+            target="_blank"
+            rel="noopener"
+            >thirdweb</a
+          >
+          <span class="meta">Product Manager · 2023–25</span>
+          <p>
+            Led the data pipelining product and a developer suite of wallets,
+            payments and data that grew MRR from $1M to $2M+.
+          </p>
+        </li>
+
+        <li>
+          <a class="name" href="https://www.businessinsider.com/metaverse-virtual-land-boom-augmented-reality-zillow-real-estate-crypto-2021-12" target="_blank" rel="noopener">Parcel</a>
+          <span class="meta">Co-founder &amp; Head of Product · 2021–23</span>
+          <p>
+            Blockchain data pipelining. Raised $4M, built a 16-person team, and
+            was acquired by thirdweb.
+          </p>
+        </li>
+
+        <li>
+          <span class="name">kouch</span>
+          <span class="meta">Co-founder &amp; Lead Engineer · 2020–21</span>
+          <p>
+            A marketplace to play 1-on-1 games with celebrities. Ran a Jack in
+            the Box × Twitch activation that grew revenue 25%.
+          </p>
+          <div class="stickers">
+            <img
+              src="images/projects/kouch-thumbs-up.gif"
+              alt="kouch thumbs up sticker"
+              loading="lazy"
+            />
+            <img
+              src="images/projects/kouch-point.gif"
+              alt="kouch pointing sticker"
+              loading="lazy"
+            />
+            <img
+              src="images/projects/kouch-gaming.gif"
+              alt="kouch gaming face sticker"
+              loading="lazy"
+            />
+            <img
+              src="images/projects/kouch-ghost-toast.gif"
+              alt="kouch ghost toast sticker"
+              loading="lazy"
+            />
+          </div>
+        </li>
+      </ul>
+    </main>
+
+    <script src="feed.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
