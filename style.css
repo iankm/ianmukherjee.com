@@ -1,13 +1,20 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html, body { height: 100%; }
+html,
+body {
+  height: 100%;
+}
 
 body {
   display: flex;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  font-family: "Space Mono", ui-monospace, Menlo, monospace;
+  font-family: 'Space Mono', ui-monospace, Menlo, monospace;
   color: #111;
   background: #fff;
 }
@@ -44,11 +51,16 @@ body {
   display: block;
   width: 72px;
   height: 72px;
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .35));
-  transition: transform .2s ease;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s ease;
 }
-.socials a:hover { transform: scale(1.08); }
-.socials svg { width: 100%; height: 100%; }
+.socials a:hover {
+  transform: scale(1.08);
+}
+.socials svg {
+  width: 100%;
+  height: 100%;
+}
 
 /* ---------- right: content ---------- */
 .content {
@@ -60,48 +72,150 @@ body {
   padding: 56px 42px 96px;
   font-size: 22px;
   line-height: 1.5;
-  letter-spacing: .04em;
+  letter-spacing: 0.04em;
 }
 
-.content > * + * { margin-top: 1.6em; }
+.content > * + * {
+  margin-top: 1.6em;
+}
 
-.location { font-size: 22px; }
+.location {
+  font-size: 22px;
+}
 
 h1 {
   font-size: 96px;
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
   line-height: 1;
-  margin-top: .8em !important;
+  margin-top: 0.8em !important;
 }
 
-h2 { font-size: 22px; font-weight: 700; }
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
 
-.projects { list-style: none; }
-.projects li + li { margin-top: 2.2em; }
-.projects .name { font-weight: 700; color: inherit; text-underline-offset: 4px; }
-.projects a.name:hover { background: #111; color: #fff; text-decoration: none; }
-.projects a.inline { color: inherit; text-underline-offset: 3px; }
-.projects a.inline:hover { background: #111; color: #fff; text-decoration: none; }
-.projects .meta { display: block; font-size: .72em; color: #777; margin-top: .2em; }
-.projects p { font-size: .82em; margin-top: .5em; max-width: 36em; }
+.filter {
+  display: flex;
+  gap: 0.6em;
+  margin-top: 0.8em !important;
+}
+.filter button {
+  font: inherit;
+  font-size: 0.72em;
+  letter-spacing: inherit;
+  color: #111;
+  background: none;
+  border: 1px solid #111;
+  padding: 0.25em 0.8em;
+  cursor: pointer;
+}
+.filter button:hover,
+.filter button[aria-pressed='true'] {
+  background: #111;
+  color: #fff;
+}
+
+.projects {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2em;
+}
+.projects li[hidden] {
+  display: none;
+}
+.projects .name {
+  font-weight: 700;
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.projects a.name:hover {
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+}
+.projects a.inline {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.projects a.inline:hover {
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+}
+.projects .meta {
+  display: block;
+  font-size: 0.72em;
+  color: #777;
+  margin-top: 0.2em;
+}
+.projects p {
+  font-size: 0.82em;
+  margin-top: 0.5em;
+  max-width: 36em;
+}
 
 .projects .shot {
   display: block;
   width: 100%;
   max-width: 420px;
-  margin-top: .9em;
+  margin-top: 0.9em;
 }
-.projects .shot.pixel { image-rendering: pixelated; }
+.projects .shot.pixel {
+  image-rendering: pixelated;
+}
+.projects .gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 360px;
+  margin-top: 0.9em;
+  align-items: end;
+}
+.projects .gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
-.projects .stickers { display: flex; gap: 12px; margin-top: .9em; align-items: flex-end; flex-wrap: wrap; }
-.projects .stickers img { height: 96px; width: auto; }
+.projects .stickers {
+  display: flex;
+  gap: 12px;
+  margin-top: 0.9em;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.projects .stickers img {
+  height: 96px;
+  width: auto;
+}
 
 /* ---------- mobile: stack ---------- */
 @media (max-width: 760px) {
-  body { flex-direction: column; height: auto; overflow: visible; }
-  .feed { position: relative; width: 100vw; flex-basis: 55vh; height: 55vh; }
-  .socials a { width: 52px; height: 52px; }
-  .content { height: auto; overflow: visible; padding: 36px 24px 72px; font-size: 18px; }
-  h1 { font-size: 64px; }
+  body {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+  .feed {
+    position: relative;
+    width: 100vw;
+    flex-basis: 55vh;
+    height: 55vh;
+  }
+  .socials a {
+    width: 52px;
+    height: 52px;
+  }
+  .content {
+    height: auto;
+    overflow: visible;
+    padding: 36px 24px 72px;
+    font-size: 18px;
+  }
+  h1 {
+    font-size: 64px;
+  }
 }

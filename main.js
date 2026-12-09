@@ -23,9 +23,6 @@
   const PULL_STRENGTH = 0.12; // how far a photo shifts toward the mouse (fraction of the photo, per square of distance)
   const PULL_ZOOM = 0.2; // extra zoom for the photos closest to the mouse
 
-  const TINT = [0.45, 1.0, 0.55]; // green tint colour (multiplied over the photos)
-  const TINT_AMOUNT = 0.6; // 0 = none, 1 = fully tinted
-
   const f3 = (n) => n.toFixed(4);
 
   // ---------- shaders ----------
@@ -86,11 +83,7 @@
 
       vec2 inset = vec2(1.0 / 512.0);
       vec2 uv = (slot + inset + bestLocal * (1.0 - 2.0 * inset)) / uAtlasGrid;
-      vec3 src = texture2D(uAtlas, uv).rgb;
-      float lum = dot(src, vec3(0.299, 0.587, 0.114));
-      vec3 col = vec3(lum); // black + white
-      vec3 tinted = lum * vec3(${TINT.map(f3).join(', ')}) * 1.25;
-      gl_FragColor = vec4(mix(col, tinted, ${f3(TINT_AMOUNT)}), 1.0);
+      gl_FragColor = vec4(texture2D(uAtlas, uv).rgb, 1.0);
     }
   `;
 
@@ -248,9 +241,15 @@
     }
     mouse.inside = true;
   }
-  canvas.addEventListener('pointermove', pointer);
-  canvas.addEventListener('pointerdown', pointer);
-  canvas.addEventListener('pointerleave', () => (mouse.inside = false));
+  // listen on the whole window so the photos still lean toward the cursor
+  // while it is over the right-hand column, not just over the canvas
+  window.addEventListener('pointermove', pointer);
+  window.addEventListener('pointerdown', pointer);
+  // relatedTarget is null only when the pointer leaves the window itself
+  document.addEventListener('pointerout', (e) => {
+    if (!e.relatedTarget) mouse.inside = false;
+  });
+  window.addEventListener('blur', () => (mouse.inside = false));
 
   // ---------- loop ----------
   const t0 = performance.now();

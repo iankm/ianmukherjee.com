@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>hello</title>
+    <title>hey it's ian</title>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -46,7 +48,7 @@
     <!-- RIGHT: about + projects -->
     <main class="content">
       <p class="location">📍 Brooklyn, NYC</p>
-      <h1>hello</h1>
+      <h1>hello!</h1>
       <p>I'm Ian.</p>
 
       <p>
@@ -55,8 +57,17 @@
       </p>
 
       <h2>Projects:</h2>
+      <div class="filter" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="work" aria-pressed="false">
+          Work
+        </button>
+        <button type="button" data-filter="personal" aria-pressed="false">
+          Personal
+        </button>
+      </div>
       <ul class="projects">
-        <li>
+        <li data-kind="work">
           <a
             class="name"
             href="https://healthypractice.io"
@@ -66,14 +77,14 @@
           >
           <span class="meta">Founder · 2026–now</span>
           <p>
-            AI workflow software for therapy practices. An intake and referral
-            assistant that triages by specialty, insurance and availability,
-            increasing client bookings, decreasing overhead, and cutting
-            referral response times by 90%.
+            AI workflow software for therapy practices. Built an intake and
+            referral assistant that triages by specialty, insurance and
+            availability, cutting referral response times by 90% and increasing
+            client booking rates by 20%.
           </p>
         </li>
 
-        <li>
+        <li data-kind="work">
           <a
             class="name"
             href="https://mccarrenparknyc.com"
@@ -93,11 +104,11 @@
               rel="noopener"
               >Community Leaders Grant</a
             >
-            from Citizens NYC.
+            from the Citizens Committee for New York City.
           </p>
         </li>
 
-        <li>
+        <li data-kind="work">
           <a
             class="name"
             href="https://docs.cdp.coinbase.com/data/get-started/overview"
@@ -115,7 +126,7 @@
           </p>
         </li>
 
-        <li>
+        <li data-kind="personal">
           <a
             class="name"
             href="https://ernie-interactive.itch.io/good-meat"
@@ -138,7 +149,7 @@
           />
         </li>
 
-        <li>
+        <li data-kind="personal">
           <a
             class="name"
             href="https://ernie-interactive.itch.io/dinosaur-dance-party"
@@ -160,7 +171,60 @@
           />
         </li>
 
-        <li>
+        <li data-kind="personal">
+          <a
+            class="name"
+            href="https://www.instagram.com/ian.spirits/"
+            target="_blank"
+            rel="noopener"
+            >spirits</a
+          >
+          <span class="meta">2025–26</span>
+          <span class="meta"
+            >A collection of acrylic-on-canvas paintings I created between 2025
+            and 2026 as means to disconnect myself from the internet.</span
+          >
+          <div class="gallery">
+            <img
+              src="images/projects/spirits/eat-your-words.webp"
+              alt="Eat Your Words, painting"
+              title="Eat Your Words"
+              loading="lazy"
+            />
+            <img
+              src="images/projects/spirits/red-danson.webp"
+              alt="Red Danson, painting"
+              title="Red Danson"
+              loading="lazy"
+            />
+            <img
+              src="images/projects/spirits/the-hero.webp"
+              alt="The Hero, painting"
+              title="The Hero"
+              loading="lazy"
+            />
+            <img
+              src="images/projects/spirits/we-are-all-spirits.webp"
+              alt="We Are All Spirits, painting"
+              title="We Are All Spirits"
+              loading="lazy"
+            />
+            <img
+              src="images/projects/spirits/self-portrait.webp"
+              alt="Self Portrait, painting"
+              title="Self Portrait"
+              loading="lazy"
+            />
+            <img
+              src="images/projects/spirits/guy-on-his-phone.webp"
+              alt="Guy On His Phone, painting"
+              title="Guy On His Phone"
+              loading="lazy"
+            />
+          </div>
+        </li>
+
+        <li data-kind="work">
           <a
             class="name"
             href="https://thirdweb.com"
@@ -170,12 +234,13 @@
           >
           <span class="meta">Product Manager · 2023–25</span>
           <p>
-            Led the data pipelining product and a developer suite of wallets,
-            payments and data that grew MRR from $1M to $2M+.
+            Led the build out of thirdweb's first data pipelining product and a
+            developer suite of wallets, payments and data that grew MRR from $1M
+            to $2M+.
           </p>
         </li>
 
-        <li>
+        <li data-kind="work">
           <a
             class="name"
             href="https://www.businessinsider.com/metaverse-virtual-land-boom-augmented-reality-zillow-real-estate-crypto-2021-12"
@@ -190,7 +255,7 @@
           </p>
         </li>
 
-        <li>
+        <li data-kind="work">
           <a
             class="name"
             href="https://giphy.com/search/kouch-stickers"
@@ -233,5 +298,6 @@
 
     <script src="feed.js"></script>
     <script src="main.js"></script>
+    <script src="filter.js"></script>
   </body>
 </html>
